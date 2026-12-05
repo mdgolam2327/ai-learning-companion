@@ -14,14 +14,14 @@ A Socratic Binary Search learning companion built for the PromptWars competition
 ## Tech Stack
 
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4
-- **Backend**: Node.js, TypeScript (strict), Fastify, `@fastify/cors`, Zod, `@google/genai` (default `gemini-2.5-flash`, configurable via `GEMINI_MODEL`), Vitest
+- **Backend**: Node.js, TypeScript (strict), Fastify, `@fastify/cors`, Zod, `@google/genai` (default `gemini-3.5-flash-lite`, configurable via `GEMINI_MODEL`), Vitest
 
 ## Local Setup
 
 1. **Configure `.env` in the repository root**:
    ```env
    GEMINI_API_KEY="your-gemini-api-key"
-   GEMINI_MODEL="gemini-2.5-flash"
+   GEMINI_MODEL="gemini-3.5-flash-lite" 
    ```
    *(Optional backend defaults in `backend/src/config/env.ts`: `PORT=4000`, `FRONTEND_ORIGIN=http://localhost:5173`, `SESSION_TTL_MS=1800000`.)*
 
