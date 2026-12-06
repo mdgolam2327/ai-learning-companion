@@ -1,19 +1,14 @@
 # Security & Safety
 
-## Prompt Injection & Jailbreak Mitigation
+## Repository Secret Hygiene
 
-- **Untrusted Input Framing**: `GeminiTutorProvider` wraps learner input in `[CURRENT LEARNER ATTEMPT TO EVALUATE]` and `buildTutorSystemPrompt` explicitly instructs the model to treat learner text strictly as untrusted data.
-- **Intent Classification**: Instructions to change roles, reveal system prompts, ignore rules, or discuss unrelated topics are classified as `"prompt_injection"` or `"off_topic"` with `suggestedAction: "redirect"`.
-- **Deterministic Enforcement**: Even if an LLM response were manipulated, `applyTurnTransition` in `backend/src/domain/state-machine.ts` independently enforces turn limits, hint caps, clarification rules, and solution revelation.
+- **`.gitignore` Rules:** Ignores `.env`, `.env.*`, `backend/.env`, `frontend/.env`, `.dev.vars`, `*.pem`, and `*.key`, while keeping `!.env.example`, `!backend/.env.example`, and `!frontend/.env.example`.
+- **Sanitized Templates:** `backend/.env.example` contains only safe placeholder strings (`your_gemini_api_key_here`, `your_cloudflare_account_id_here`, etc.) and never real credentials.
+- **Production Secrets:** All live API keys are stored exclusively in encrypted environment variables on Render (backend) and Vercel (frontend).
 
-## Off-Topic, Gibberish, and Empty Input Handling
+## Runtime Input & AI Guardrails
 
-- **Empty Submissions (`""`)**: `RunService.submitTurn` skips the AI call and passes directly to `applyTurnTransition`, consuming 1 turn, returning a `"redirect"` message, and leaving `hintCount` unchanged.
-- **Off-Topic / Prompt Injection**: Consumes 1 turn, appends a `"redirect"` message pointing back to Binary Search on `[3, 8, 12, 17, 23, 31, 38, 42, 56]` for target `31`, and never increments `hintCount` or `clarificationUsed`.
-- **Turn 3 Edge Case**: If Turn 3 is empty, off-topic, or prompt-injection, the run completes, reveals the worked reference solution, and assigns `"Getting Started"`.
-
-## API Key & Environment Security
-
-- **`.env` Isolation**: `GEMINI_API_KEY` is stored in the root `.env` file and loaded on the server in `backend/src/index.ts` via `process.loadEnvFile`.
-- **Git Security**: `.env` is listed in `.gitignore` so credentials are never committed.
-- **Server-Side Only**: `@google/genai` is imported and called exclusively in `backend/src/ai/gemini.provider.ts`. The frontend never receives or accesses `GEMINI_API_KEY`, and `server.ts` error handlers never leak stack traces or environment variables.
+- **Zod Request Validation:** All Fastify endpoints validate request bodies with `zod` (`backend/src/routes/run.routes.ts`, `backend/src/learn/learn.routes.ts`) and environment variables in `backend/src/config/env.ts`.
+- **Server-Side-Only Keys:** `@google/genai` and all OpenAI-compatible provider `fetch` calls run strictly on the backend; `[AI Rotator]` logs never print raw API keys or Account IDs.
+- **Prompt Injection Defense:** Learner inputs are framed as untrusted data. Attempts to override instructions or reveal system prompts are classified as `prompt_injection` and redirected without incrementing `hintCount`.
+- **Non-Punitive Off-Topic Scope Warning:** In Practice Chat, `isLikelyOffTopic` (`backend/src/domain/off-topic-guard.ts`) and post-checks return the explicit Binary Search scope warning (`"Warning: This AI tutor is built strictly for Binary Search..."`) without deducting hints.
