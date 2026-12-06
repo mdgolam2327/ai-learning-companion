@@ -16,7 +16,7 @@ export function Conversation({ messages }: ConversationProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div data-lenis-prevent className="flex max-h-[55vh] flex-col gap-4 overflow-y-auto pr-1">
       {messages.map((msg) => (
         <MessageBubble key={msg.id} message={msg} />
       ))}

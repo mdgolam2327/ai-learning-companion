@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FAF9F6" />
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2" />
+  <text x="120" y="160" fill="#737373" font-family="monospace" font-size="22" letter-spacing="2">AI LEARNING COMPANION</text>
+  <text x="120" y="230" fill="#171717" font-family="sans-serif" font-size="52" font-weight="600">Binary Search Tutor — Teach, Don't Tell</text>
+  <text x="120" y="290" fill="#525252" font-family="sans-serif" font-size="26">Socratic step-by-step tracing, beginner AI teacher, and worked examples.</text>
+  <g transform="translate(120, 360)">
+    <rect x="0" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="48" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">3</text>
+    <rect x="108" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="156" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">8</text>
+    <rect x="216" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="264" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">12</text>
+    <rect x="324" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="372" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">17</text>
+    <rect x="432" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="480" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">23</text>
+    <rect x="540" y="0" width="96" height="84" rx="10" fill="#18181B" stroke="#18181B" stroke-width="2" />
+    <text x="588" y="52" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="28" font-weight="600">31</text>
+    <rect x="648" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="696" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">38</text>
+    <rect x="756" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="804" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">42</text>
+    <rect x="864" y="0" width="96" height="84" rx="10" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2" />
+    <text x="912" y="52" text-anchor="middle" fill="#171717" font-family="monospace" font-size="28" font-weight="600">56</text>
+  </g>
+</svg>

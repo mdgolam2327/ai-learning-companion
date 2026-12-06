@@ -72,3 +72,35 @@ export function triggerShowSolution(
     }
   );
 }
+
+export interface LearnStartResponse {
+  sessionId: string;
+  welcomeMessage: string;
+  lessonTopic: string;
+}
+
+export interface LearnMessageResponse {
+  sessionId: string;
+  reply: string;
+  lessonTopic: string;
+}
+
+export function startLearnSession(
+  startingTopic?: string
+): Promise<LearnStartResponse> {
+  return requestJson<LearnStartResponse>("/api/learn/start", {
+    method: "POST",
+    body: JSON.stringify(startingTopic ? { startingTopic } : {}),
+  });
+}
+
+export function sendLearnMessage(
+  sessionId: string,
+  message: string,
+  history?: Array<{ role: "user" | "teacher"; content: string; timestamp?: number }>
+): Promise<LearnMessageResponse> {
+  return requestJson<LearnMessageResponse>("/api/learn/message", {
+    method: "POST",
+    body: JSON.stringify({ sessionId, message, history }),
+  });
+}

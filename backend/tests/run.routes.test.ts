@@ -255,7 +255,7 @@ describe("Run API routes (end-to-end)", () => {
     await app.inject({
       method: "POST",
       url: `/api/runs/${run.sessionId}/turns`,
-      payload: { message: "Done" },
+      payload: { message: "mid=4(23), mid=6(38), mid=5(31). Index 5, 3 middle elements." },
     });
 
     const extraTurn = await app.inject({

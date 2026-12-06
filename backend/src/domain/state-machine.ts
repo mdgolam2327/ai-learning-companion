@@ -149,9 +149,13 @@ export function applyTurnTransition(
     evalResult?.intent === "prompt_injection"
   ) {
     const redirectText =
-      evalResult?.tutorResponse && evalResult.tutorResponse.trim().length > 0
-        ? evalResult.tutorResponse
-        : "Please stay focused on tracing binary search for target 31 on [3, 8, 12, 17, 23, 31, 38, 42, 56].";
+      trimmedMessage === ""
+        ? "Your submission was empty. Please enter your binary search trace for target 31 on [3, 8, 12, 17, 23, 31, 38, 42, 56]."
+        : evalResult?.intent === "off_topic"
+          ? "Warning: This AI tutor is built strictly for Binary Search and can only help you with Binary Search concepts and tracing. Please return to tracing binary search for target 31 on [3, 8, 12, 17, 23, 31, 38, 42, 56]."
+          : evalResult?.tutorResponse && evalResult.tutorResponse.trim().length > 0
+            ? evalResult.tutorResponse
+            : "Please stay focused on tracing binary search for target 31 on [3, 8, 12, 17, 23, 31, 38, 42, 56].";
 
     const updatedMessages = [
       ...nextState.messages,

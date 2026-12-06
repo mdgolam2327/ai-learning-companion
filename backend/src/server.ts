@@ -1,7 +1,9 @@
 import cors from "@fastify/cors";
 import Fastify, { type FastifyInstance } from "fastify";
+import { ProviderRotator } from "./ai/provider-rotator.js";
 import type { TutorAIProvider } from "./ai/provider.js";
 import { DomainRuleError } from "./domain/state-machine.js";
+import { learnRoutes } from "./learn/learn.routes.js";
 import { healthRoutes } from "./routes/health.routes.js";
 import { runRoutes } from "./routes/run.routes.js";
 import { HttpError, RunService } from "./services/run.service.js";
@@ -11,6 +13,7 @@ export interface BuildServerOptions {
   frontendOrigin: string;
   sessionTtlMs: number;
   aiProvider: TutorAIProvider;
+  learnRotator?: ProviderRotator;
 }
 
 export async function buildServer(
@@ -38,6 +41,9 @@ export async function buildServer(
 
   await fastify.register(healthRoutes);
   await fastify.register(runRoutes, { runService });
+  await fastify.register(learnRoutes, {
+    rotator: options.learnRotator ?? new ProviderRotator([]),
+  });
 
   return fastify;
 }

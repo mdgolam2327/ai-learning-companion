@@ -1,4 +1,5 @@
-import { useState } from "react";
+import gsap from "gsap";
+import { useEffect, useRef, useState } from "react";
 
 interface TraceRow {
   iteration: number;
@@ -42,8 +43,25 @@ interface SolutionPanelProps {
 
 export function SolutionPanel({ array }: SolutionPanelProps) {
   const [activeIteration, setActiveIteration] = useState<number>(1);
+  const gridRef = useRef<HTMLDivElement>(null);
   const current =
     TRACE_ROWS.find((r) => r.iteration === activeIteration) ?? TRACE_ROWS[0];
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".mid-cell-active",
+        { scale: 0.94 },
+        { scale: 1, duration: 0.25, ease: "power2.out" }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeIteration]);
 
   return (
     <section className="rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] p-5">
@@ -69,7 +87,7 @@ export function SolutionPanel({ array }: SolutionPanelProps) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-9 gap-1.5">
+      <div ref={gridRef} className="mt-4 grid grid-cols-9 gap-1.5">
         {array.map((value, idx) => {
           const inRange = idx >= current.low && idx <= current.high;
           const isMid = idx === current.mid;
@@ -78,7 +96,7 @@ export function SolutionPanel({ array }: SolutionPanelProps) {
               <div
                 className={`flex h-9 w-full items-center justify-center rounded border font-mono text-xs font-medium transition-colors ${
                   isMid
-                    ? "border-[#18181B] bg-[#18181B] text-white"
+                    ? "mid-cell-active border-[#18181B] bg-[#18181B] text-white"
                     : inRange
                       ? "border-[#D4D4D4] bg-[#F5F5F5] text-[#171717]"
                       : "border-[#F0F0F0] bg-[#FAFAFA] text-[#A3A3A3]"

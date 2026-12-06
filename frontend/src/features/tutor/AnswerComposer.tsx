@@ -30,6 +30,7 @@ export function AnswerComposer({
     >
       <textarea
         id="learner-answer"
+        data-lenis-prevent
         rows={4}
         value={text}
         disabled={disabled || submitting}

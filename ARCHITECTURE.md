@@ -64,6 +64,13 @@
   - `"Developing"`: `solvedAfterHints === true`
   - `"Getting Started"`: `solutionRevealed === true` (Show Solution or Turn 3 failure)
 
-## AI Evaluation & Fallback Resilience
+## AI Evaluation & Multi-Provider Failover Resilience
 
-`GeminiTutorProvider.evaluateTurn` requests `responseMimeType: "application/json"` with a strict `responseSchema` and validates the output with `AIEvaluationSchema.safeParse()`. If the Gemini API throws a network/quota/timeout error or returns malformed JSON, `buildDeterministicFallback` evaluates the learner's message deterministically and sets `fallbackUsed: true` so the application never crashes.
+`ProviderRotator` (`backend/src/ai/provider-rotator.ts`) maintains an ordered list of configured `(provider, keyIndex)` slots:
+1. **Gemini** (`@google/genai`, `GEMINI_API_KEYS` or `GEMINI_API_KEY`)
+2. **Cloudflare Workers AI** (`https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_KEYS`, default `@cf/openai/gpt-oss-120b`)
+3. **NVIDIA NIM** (`https://integrate.api.nvidia.com/v1/chat/completions`, `NVIDIA_NIM_API_KEYS`)
+4. **OpenRouter** (`https://openrouter.ai/api/v1/chat/completions`, `OPENROUTER_API_KEYS`)
+5. **Dedicated GPT-OSS-120B** (`GPT_OSS_BASE_URL` + `GPT_OSS_API_KEYS`)
+
+`GeminiTutorProvider.evaluateTurn` tries each available slot in order with a `12s` timeout (`AbortSignal.timeout(12000)`), strips markdown code fences if present, and validates against `AIEvaluationSchema.safeParse()`. On `429` rate limits, the slot is placed in a `60s` (or `Retry-After`) cooldown so subsequent requests skip it immediately. Only if every active slot fails or is in cooldown does `buildDeterministicFallback` run (`fallbackUsed: true`).

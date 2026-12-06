@@ -1,9 +1,33 @@
+# Dependencies
 node_modules/
+
+# Environment & secrets
+.env
+.env.*
+backend/.env
+frontend/.env
+.dev.vars
+*.pem
+*.key
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Build outputs
 dist/
 build/
-.env
-.env.local
-.env.*.local
-*.log
-.DS_Store
 coverage/
+*.tsbuildinfo
+
+# Platform caches
+.vercel/
+.wrangler/
+
+# Logs
+*.log
+
+# OS & editors
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

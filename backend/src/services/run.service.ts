@@ -1,5 +1,6 @@
 import type { TutorAIProvider } from "../ai/provider.js";
 import { BINARY_SEARCH_CONCEPT_CARD } from "../domain/concept-card.js";
+import { isLikelyOffTopic } from "../domain/off-topic-guard.js";
 import type { RunState } from "../domain/run-state.js";
 import {
   applyTurnTransition,
@@ -71,6 +72,21 @@ export class RunService {
 
     if (message.trim() === "") {
       const updated = applyTurnTransition(current, { rawMessage: message });
+      this.store.set(runId, updated);
+      return { run: updated, fallbackUsed: false };
+    }
+
+    if (isLikelyOffTopic(message)) {
+      const updated = applyTurnTransition(current, {
+        rawMessage: message,
+        aiEvaluation: {
+          intent: "off_topic",
+          suggestedAction: "redirect",
+          containsClue: false,
+          tutorResponse:
+            "Warning: This AI tutor is built strictly for Binary Search and can only help you with Binary Search concepts and tracing. Please return to tracing binary search for target 31 on [3, 8, 12, 17, 23, 31, 38, 42, 56].",
+        },
+      });
       this.store.set(runId, updated);
       return { run: updated, fallbackUsed: false };
     }

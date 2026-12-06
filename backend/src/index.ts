@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { GeminiTutorProvider } from "./ai/gemini.provider.js";
+import { buildSlotsFromEnv, ProviderRotator } from "./ai/provider-rotator.js";
 import { loadEnv } from "./config/env.js";
 import { buildServer } from "./server.js";
 
@@ -11,11 +12,13 @@ try {
 
 async function main(): Promise<void> {
   const env = loadEnv();
-  const aiProvider = new GeminiTutorProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL);
+  const aiProvider = GeminiTutorProvider.fromEnv(env);
+  const learnRotator = new ProviderRotator(buildSlotsFromEnv(env));
   const server = await buildServer({
     frontendOrigin: env.FRONTEND_ORIGIN,
     sessionTtlMs: env.SESSION_TTL_MS,
     aiProvider,
+    learnRotator,
   });
 
   await server.listen({
