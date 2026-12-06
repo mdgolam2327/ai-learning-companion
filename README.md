@@ -34,9 +34,9 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 # Optional multi-provider failover:
 CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id_here
 CLOUDFLARE_API_KEYS=your_cloudflare_workers_ai_token_here
-CLOUDFLARE_MODEL=@cf/openai/gpt-oss-120b
+CLOUDFLARE_MODEL=@cf/meta/llama-3.3-70b-instruct-fp8-fast
 NVIDIA_NIM_API_KEYS=your_nvidia_nim_api_key_here
-NVIDIA_NIM_MODEL=openai/gpt-oss-120b
+NVIDIA_NIM_MODEL=nemotron-3.5-rerank-1b
 OPENROUTER_API_KEYS=your_openrouter_api_key_here
 OPENROUTER_MODEL=openai/gpt-oss-120b
 ```
